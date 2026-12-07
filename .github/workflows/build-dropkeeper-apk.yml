@@ -15,7 +15,10 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses and install the SDK parts the app needs
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-36" "platforms;android-37" "build-tools;37.0.0" "ndk;30.0.16248370" || true
 
       - name: Gradle credentials (GitHub Packages) and placeholder Firebase file
         env:
