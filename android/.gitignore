@@ -1,0 +1,22 @@
+*.iml
+.gradle
+local.properties
+.idea/
+.DS_Store
+captures
+.externalNativeBuild
+.cxx
+*.apk
+.kotlin
+/build
+**/build/
+.build-cache
+tools/build/
+mavenLocal
+
+# Maestro QA: local-only material, never pushed (see .agents/skills/tk-qa-verify-android)
+maestro_ui_tests/flows/*_local/
+maestro_ui_tests/mocks/scenarios/
+maestro_ui_tests/mocks/_recorded/
+maestro_ui_tests/secrets/*
+!maestro_ui_tests/secrets/wallets.env.example

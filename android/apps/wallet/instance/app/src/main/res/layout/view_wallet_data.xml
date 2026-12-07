@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/data"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    android:layout_marginBottom="32dp"
+    >
+
+    <uikit.widget.ColumnLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center">
+
+        <uikit.widget.RowLayout
+            android:layout_width="wrap_content"
+            android:layout_height="56dp"
+            android:layout_gravity="center"
+            android:paddingHorizontal="@dimen/offsetMedium">
+
+            <uikit.widget.ShimmerTextView
+                android:id="@+id/wallet_balance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/tt_firs_neue_medium"
+                android:fontFeatureSettings="'ss09' on, 'ss17' on, 'ss18' on"
+                android:gravity="center"
+                android:singleLine="true"
+                android:textColor="?attr/textPrimaryColor"
+                android:textSize="44sp" />
+
+            <uikit.widget.BatteryView
+                style="@style/Battery.Medium"
+                android:id="@+id/wallet_battery"
+                android:layout_gravity="center"
+                android:layout_marginStart="8dp"
+                app:emptyState="accent"
+                android:visibility="gone" />
+            
+        </uikit.widget.RowLayout>
+
+        <uikit.widget.RowLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/wallet_address"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginHorizontal="@dimen/offsetExtraExtraSmall"
+                android:gravity="center"
+                android:singleLine="true"
+                android:textAppearance="@style/TextAppearance.Body2"
+                android:textColor="?attr/textSecondaryColor" />
+
+            <uikit.widget.LoaderView
+                android:id="@+id/wallet_loader"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_gravity="center"
+                android:layout_marginHorizontal="@dimen/offsetExtraExtraSmall" />
+
+        </uikit.widget.RowLayout>
+
+    </uikit.widget.ColumnLayout>
+
+</FrameLayout>

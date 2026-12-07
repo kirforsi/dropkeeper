@@ -1,0 +1,8 @@
+/build
+/release/*.apk
+/release/*.aab
+/release/*.json
+/benchmarkRelease
+/default
+/site
+/uk

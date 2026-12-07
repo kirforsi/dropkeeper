@@ -1,0 +1,15 @@
+[Unit]
+Description=DropKeeper API (keeper.dropgrams.com)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/dropkeeper
+EnvironmentFile=/opt/dropkeeper/dropkeeper.env
+ExecStart=/opt/dropkeeper/venv/bin/python /opt/dropkeeper/keeper_server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

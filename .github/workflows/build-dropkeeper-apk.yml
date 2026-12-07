@@ -1,0 +1,44 @@
+name: Build DropKeeper APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Gradle credentials (GitHub Packages) and placeholder Firebase file
+        env:
+          GH_USER: ${{ secrets.GH_PACKAGES_USER }}
+          GH_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+        run: |
+          printf 'GITHUB_USER=%s\nGITHUB_TOKEN=%s\nCHAINKIT_GITHUB_USER=%s\nCHAINKIT_GITHUB_TOKEN=%s\n' \
+            "$GH_USER" "$GH_TOKEN" "$GH_USER" "$GH_TOKEN" > android/local.properties
+          python3 tools/make_google_services.py android/apps/wallet/instance/main/google-services.json
+
+      - name: Point ChainKit at keeper.dropgrams.com
+        env:
+          GH_USER: ${{ secrets.GH_PACKAGES_USER }}
+          GH_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+        run: python3 patch/chainkit_patch.py android
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew --no-daemon :apps:wallet:instance:main:assembleDefaultDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DropKeeper-apk
+          path: android/apps/wallet/instance/main/build/outputs/apk/**/*.apk

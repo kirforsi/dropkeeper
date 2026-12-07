@@ -1,0 +1,36 @@
+package com.tonapps.tonkeeper.ui.screen.card
+
+import android.app.Application
+import android.net.Uri
+import com.tonapps.extensions.locale
+import com.tonapps.tonkeeper.manager.tonconnect.TonConnectManager
+import com.tonapps.tonkeeper.ui.base.InjectedTonConnectScreen
+import com.tonapps.blockchain.model.legacy.WalletEntity
+import com.tonapps.wallet.data.settings.SettingsRepository
+
+class CardViewModel(
+    app: Application,
+    private val wallet: WalletEntity,
+    private val tonConnectManager: TonConnectManager,
+    private val settingsRepository: SettingsRepository,
+): InjectedTonConnectScreen.ViewModel(app, wallet, tonConnectManager) {
+
+    override val url: Uri by lazy {
+        val builder = Uri.parse("https://next.holders.io").buildUpon()
+        builder.appendQueryParameter("lang", context.locale.language)
+        builder.appendQueryParameter("currency", settingsRepository.currency.code)
+        builder.appendQueryParameter("theme", "holders")
+        builder.appendQueryParameter(
+            "theme-style",
+            if (settingsRepository.theme.light) {
+                "light"
+            } else {
+                "dark"
+            }
+        )
+        builder.appendQueryParameter("utm_source", "tonkeeper")
+        builder.build()
+    }
+
+
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="root_container" type="id"/>
+    <item name="sheet_container" type="id"/>
+    <item name="press_scale_attached" type="id"/>
+</resources>
