@@ -35,6 +35,25 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
         run: python3 patch/chainkit_patch.py android
 
+      # The Gradle 'debug' signing config expects android/debug.keystore,
+      # which is not in the repo. Use a stable one from the optional
+      # DEBUG_KEYSTORE_B64 secret if set, otherwise generate a fresh one.
+      - name: Prepare debug keystore
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            echo "$DEBUG_KEYSTORE_B64" | base64 -d > android/debug.keystore
+          else
+            keytool -genkeypair -v \
+              -keystore android/debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Build debug APK
